@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="迷っている理由を整理し、買う・条件付きで買う・試す・待つ・見送るまで導く購入意思決定ツール。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'">
+  <title>決め買い｜買うか迷ったときの判断ツール</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">DECIDE, NOT SEARCH</p>
+      <h1>決め買い</h1>
+      <p class="lead">調べるためではなく、決めるためのツール。迷いの原因を整理して、次の行動まで出します。</p>
+    </div>
+    <div class="privacy-badge" aria-label="プライバシー情報">
+      <span class="privacy-dot" aria-hidden="true"></span>
+      ブラウザ内で完結・外部送信なし
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <nav class="progress" aria-label="入力ステップ">
+      <ol>
+        <li class="progress-item active" data-progress="1"><span>1</span><small>買うもの</small></li>
+        <li class="progress-line" aria-hidden="true"></li>
+        <li class="progress-item" data-progress="2"><span>2</span><small>迷い</small></li>
+        <li class="progress-line" aria-hidden="true"></li>
+        <li class="progress-item" data-progress="3"><span>3</span><small>判断材料</small></li>
+        <li class="progress-line" aria-hidden="true"></li>
+        <li class="progress-item" data-progress="4"><span>4</span><small>結論</small></li>
+      </ol>
+    </nav>
+
+    <section class="panel questionnaire" aria-live="polite">
+      <form id="decisionForm" novalidate>
+        <section class="step-screen active" data-step="1" aria-labelledby="step1-title">
+          <div class="screen-heading">
+            <p class="step-label">STEP 1</p>
+            <h2 id="step1-title">何を買おうとしていますか？</h2>
+            <p>まずは金額と種類だけ。細かい質問は、迷いに合わせて後から変わります。</p>
+          </div>
+
+          <div class="form-stack">
+            <label class="field">
+              <span>商品・体験名</span>
+              <input id="itemName" name="itemName" type="text" maxlength="80" placeholder="例：スマートリング、沖縄旅行、高級ランチ">
+            </label>
+
+            <fieldset class="field-set">
+              <legend>買い物の種類</legend>
+              <div class="choice-grid category-grid" id="categoryChoices">
+                <label class="choice-card">
+                  <input type="radio" name="category" value="object">
+                  <span class="choice-icon" aria-hidden="true">□</span>
+                  <strong>モノ</strong>
+                  <small>服、家電、ガジェット、趣味用品</small>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="category" value="food">
+                  <span class="choice-icon" aria-hidden="true">◯</span>
+                  <strong>食品・外食</strong>
+                  <small>食材、レストラン、お取り寄せ</small>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="category" value="experience">
+                  <span class="choice-icon" aria-hidden="true">△</span>
+                  <strong>旅行・体験</strong>
+                  <small>旅行、ライブ、イベント、レジャー</small>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="category" value="subscription">
+                  <span class="choice-icon" aria-hidden="true">∞</span>
+                  <strong>サブスク・サービス</strong>
+                  <small>アプリ、ジム、学習、月額サービス</small>
+                </label>
+              </div>
+            </fieldset>
+
+            <label class="field">
+              <span id="priceLabel">支払う総額</span>
+              <div class="input-with-unit">
+                <input id="price" name="price" type="number" min="0" step="1" inputmode="numeric" placeholder="例：59800">
+                <span id="priceUnit">円</span>
+              </div>
+              <small id="priceHint">送料や手数料を含めた、おおよその総額を入力してください。</small>
+            </label>
+          </div>
+
+          <div class="screen-actions">
+            <button id="sampleButton" class="button button-secondary" type="button">サンプルを見る</button>
+            <button class="button button-primary" type="button" data-next="2">次へ</button>
+          </div>
+          <p class="form-error" id="step1Error" role="alert"></p>
+        </section>
+
+        <section class="step-screen" data-step="2" aria-labelledby="step2-title" hidden>
+          <div class="screen-heading">
+            <p class="step-label">STEP 2</p>
+            <h2 id="step2-title">いちばん迷っている理由は？</h2>
+            <p>商品の種類よりも、「何が引っかかっているか」に合わせて質問を変えます。</p>
+          </div>
+
+          <fieldset class="field-set">
+            <legend class="visually-hidden">迷いの種類</legend>
+            <div class="choice-grid hesitation-grid" id="hesitationChoices">
+              <label class="choice-card text-card">
+                <input type="radio" name="hesitation" value="price">
+                <strong>値段が高い</strong>
+                <small>価格に見合うか、元を取れるか不安</small>
+              </label>
+              <label class="choice-card text-card">
+                <input type="radio" name="hesitation" value="use">
+                <strong>本当に使うか不安</strong>
+                <small>買った後に放置しそうで怖い</small>
+              </label>
+              <label class="choice-card text-card">
+                <input type="radio" name="hesitation" value="need">
+                <strong>必要なのか分からない</strong>
+                <small>欲しいけれど、なくても困らない</small>
+              </label>
+              <label class="choice-card text-card">
+                <input type="radio" name="hesitation" value="compare">
+                <strong>他の候補と迷う</strong>
+                <small>AとB、上位版と廉価版など</small>
+              </label>
+              <label class="choice-card text-card">
+                <input type="radio" name="hesitation" value="timing">
+                <strong>今買うべきか迷う</strong>
+                <small>セール、モデル更新、時期の問題</small>
+              </label>
+              <label class="choice-card text-card">
+                <input type="radio" name="hesitation" value="vague">
+                <strong>なんとなく決めきれない</strong>
+                <small>欲しい気持ちと不安が混ざっている</small>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="screen-actions">
+            <button class="button button-ghost" type="button" data-back="1">戻る</button>
+            <button class="button button-primary" type="button" data-next="3">質問に進む</button>
+          </div>
+          <p class="form-error" id="step2Error" role="alert"></p>
+        </section>
+
+        <section class="step-screen" data-step="3" aria-labelledby="step3-title" hidden>
+          <div class="screen-heading compact-heading">
+            <div>
+              <p class="step-label">STEP 3</p>
+              <h2 id="step3-title">判断材料を整理します</h2>
+            </div>
+            <p id="questionCounter" class="question-counter">1 / 6</p>
+          </div>
+
+          <div class="question-stage">
+            <p id="questionContext" class="question-context"></p>
+            <h3 id="questionTitle"></h3>
+            <p id="questionHelp" class="question-help"></p>
+            <div id="questionInput"></div>
+          </div>
+
+          <div class="screen-actions">
+            <button id="questionBackButton" class="button button-ghost" type="button">戻る</button>
+            <button id="questionNextButton" class="button button-primary" type="button">次へ</button>
+          </div>
+          <p class="form-error" id="questionError" role="alert"></p>
+        </section>
+      </form>
+
+      <section class="step-screen result-screen" data-step="4" aria-labelledby="result-title" hidden>
+        <div class="result-topline">
+          <div>
+            <p class="step-label">STEP 4</p>
+            <h2 id="result-title">判断結果</h2>
+          </div>
+          <button id="restartButton" class="button button-secondary" type="button">別の買い物を判定</button>
+        </div>
+
+        <article id="verdictCard" class="verdict-card">
+          <p class="verdict-kicker">今回の結論</p>
+          <div class="verdict-heading">
+            <h3 id="verdictText">条件付きで買ってよい</h3>
+            <span id="verdictTag" class="verdict-tag">CONDITIONAL</span>
+          </div>
+          <p id="verdictSummary" class="verdict-summary"></p>
+        </article>
+
+        <div class="result-grid">
+          <article class="result-card diagnosis-card">
+            <p class="card-label">迷いの正体</p>
+            <h3 id="diagnosisTitle"></h3>
+            <p id="diagnosisText"></p>
+          </article>
+
+          <article class="result-card cost-card">
+            <p class="card-label">価格の見え方</p>
+            <h3 id="costHeadline"></h3>
+            <p id="costDescription"></p>
+          </article>
+        </div>
+
+        <div class="axis-section">
+          <div class="section-title-row">
+            <h3>判断の4軸</h3>
+            <small>点数ではなく、どこが強く・弱いかを確認します。</small>
+          </div>
+          <div id="axisList" class="axis-list"></div>
+        </div>
+
+        <div class="detail-grid">
+          <article class="detail-card">
+            <p class="card-label">この判定になった理由</p>
+            <ul id="reasonList"></ul>
+          </article>
+          <article class="detail-card condition-card">
+            <p class="card-label">買ってよい条件</p>
+            <ul id="conditionList"></ul>
+          </article>
+        </div>
+
+        <article class="next-action-card">
+          <div>
+            <p class="card-label">次にやること</p>
+            <h3 id="nextActionTitle"></h3>
+            <p id="nextActionText"></p>
+          </div>
+          <span id="actionIcon" class="action-icon" aria-hidden="true">→</span>
+        </article>
+
+        <details class="answer-review">
+          <summary>回答内容を確認する</summary>
+          <dl id="answerReviewList"></dl>
+        </details>
+
+        <p class="disclaimer">この結果は、入力した条件を整理するための参考情報です。投資・医療・法律上の助言ではなく、将来の満足や利用頻度を保証するものではありません。</p>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>入力内容は保存されません。ページを閉じると消えます。</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
